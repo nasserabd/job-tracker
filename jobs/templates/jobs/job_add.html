@@ -1,1 +1,82 @@
-<h1>Job List — coming in Phase 4</h1>
+{% extends "jobs/base.html" %}
+{% block content %}
+
+<div class="card">
+  <h1>Add Job Application</h1>
+  <form method="POST">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label>Company *</label>
+      <input type="text" name="company" id="company" placeholder="e.g. Google"/>
+      <div class="error" id="companyError">Company is required</div>
+    </div>
+
+    <div class="form-group">
+      <label>Role *</label>
+      <input type="text" name="role" id="role" placeholder="e.g. Backend Developer"/>
+      <div class="error" id="roleError">Role is required</div>
+    </div>
+
+    <div class="form-group">
+      <label>Status</label>
+      <select name="status">
+        <option value="saved">Saved</option>
+        <option value="applied">Applied</option>
+        <option value="interview">Interview</option>
+        <option value="offer">Offer</option>
+        <option value="rejected">Rejected</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Applied Date</label>
+      <input type="date" name="applied_date"/>
+    </div>
+
+    <div class="form-group">
+      <label>Job URL</label>
+      <input type="url" name="url" placeholder="https://..."/>
+    </div>
+
+    <div class="form-group">
+      <label>Notes</label>
+      <textarea name="notes" placeholder="Recruiter name, salary range, notes..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary" onclick="return validate()">Save Application</button>
+    <a href="/" class="btn btn-secondary" style="margin-left:8px">Cancel</a>
+  </form>
+</div>
+
+<script>
+  function validate() {
+    let valid = true;
+
+    const company = document.getElementById('company');
+    const companyError = document.getElementById('companyError');
+    if (!company.value.trim()) {
+      companyError.style.display = 'block';
+      company.style.borderColor = '#e24b4a';
+      valid = false;
+    } else {
+      companyError.style.display = 'none';
+      company.style.borderColor = '#ddd';
+    }
+
+    const role = document.getElementById('role');
+    const roleError = document.getElementById('roleError');
+    if (!role.value.trim()) {
+      roleError.style.display = 'block';
+      role.style.borderColor = '#e24b4a';
+      valid = false;
+    } else {
+      roleError.style.display = 'none';
+      role.style.borderColor = '#ddd';
+    }
+
+    return valid;
+  }
+</script>
+
+{% endblock %}

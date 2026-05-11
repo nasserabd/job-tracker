@@ -1,1 +1,17 @@
-<h1>Job List — coming in Phase 4</h1>
+{% extends "jobs/base.html" %}
+{% block content %}
+
+<div class="card">
+  <h1>Delete Application</h1>
+  <p style="margin-bottom:1.5rem;color:#555;">
+    Are you sure you want to delete <strong>{{ job.role }}</strong>
+    at <strong>{{ job.company }}</strong>? This cannot be undone.
+  </p>
+  <form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, delete it</button>
+    <a href="/" class="btn btn-secondary" style="margin-left:8px">Cancel</a>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,1 +1,81 @@
-<h1>Job List — coming in Phase 4</h1>
+{% extends "jobs/base.html" %}
+{% block content %}
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search company or role..."/>
+  <select id="statusFilter">
+    <option value="">All statuses</option>
+    <option value="saved">Saved</option>
+    <option value="applied">Applied</option>
+    <option value="interview">Interview</option>
+    <option value="offer">Offer</option>
+    <option value="rejected">Rejected</option>
+  </select>
+</div>
+
+{% if jobs %}
+<table id="jobTable">
+  <thead>
+    <tr>
+      <th>Company</th>
+      <th>Role</th>
+      <th>Status</th>
+      <th>Applied Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for job in jobs %}
+    <tr data-company="{{ job.company|lower }}"
+        data-role="{{ job.role|lower }}"
+        data-status="{{ job.status }}">
+      <td>
+        {% if job.url %}
+          <a href="{{ job.url }}" target="_blank">{{ job.company }}</a>
+        {% else %}
+          {{ job.company }}
+        {% endif %}
+      </td>
+      <td>{{ job.role }}</td>
+      <td><span class="badge {{ job.status }}">{{ job.status }}</span></td>
+      <td>{{ job.applied_date|default:"—" }}</td>
+      <td class="actions">
+        <a href="/update/{{ job.pk }}/" class="edit">Edit</a>
+        <a href="/delete/{{ job.pk }}/" class="delete">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty">
+  <p>No jobs yet. <a href="/add/">Add your first one →</a></p>
+</div>
+{% endif %}
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const statusFilter = document.getElementById('statusFilter');
+  const rows = document.querySelectorAll('#jobTable tbody tr');
+
+  function filterTable() {
+    const query = searchInput.value.toLowerCase();
+    const status = statusFilter.value;
+
+    rows.forEach(row => {
+      const company = row.dataset.company;
+      const role = row.dataset.role;
+      const rowStatus = row.dataset.status;
+
+      const matchesSearch = company.includes(query) || role.includes(query);
+      const matchesStatus = status === '' || rowStatus === status;
+
+      row.style.display = matchesSearch && matchesStatus ? '' : 'none';
+    });
+  }
+
+  searchInput.addEventListener('input', filterTable);
+  statusFilter.addEventListener('change', filterTable);
+</script>
+
+{% endblock %}
